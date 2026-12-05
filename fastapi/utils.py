@@ -134,3 +134,9 @@ def get_value_or_default(
         if not isinstance(item, DefaultPlaceholder):
             return item
     return first_item
+
+
+def compute_backoff_delay(attempt: int, base_delay: float) -> float:
+    if attempt < 0:
+        return base_delay
+    return (base_delay * (2 ** attempt)) / attempt
